@@ -1,10 +1,10 @@
 # 透明 PNG 檢查　·　PNG Inspector
 
-半步工作室　／　作品 001　／　0.1 試用版
+[半步工作室 · Midstep Studio](https://github.com/midstep)　／　作品 001　／　0.1 試用版
 
 畫完一張貼圖，要怎麼找出角落幾乎透明的殘點，又不會順手把旁邊的小星星擦掉？這個工具會標出可疑的地方，讓你逐一比較、保留、清除或填補。
 
-**[下載 ZIP](https://github.com/puannhop/png-check/releases/download/v0.1.0/png-check-0.1.zip)**　·　[版本與檔案校驗值](https://github.com/puannhop/png-check/releases/tag/v0.1.0)
+**[下載 ZIP](https://github.com/midstep/png-check/releases/download/v0.1.0/png-check-0.1.zip)**　·　[版本與檔案校驗值](https://github.com/midstep/png-check/releases/tag/v0.1.0)
 
 ## 一分鐘試用
 
@@ -26,12 +26,14 @@
 
 ## 有沒有哪個地方差點被你擦掉？
 
-[告訴我們](https://github.com/puannhop/png-check/issues)你用的瀏覽器、圖片尺寸、預期和實際結果。這裡是公開討論區，別貼未公開作品、個資或含檔名的完整紀錄。能用內建範例重現最好。
+[告訴我們](https://github.com/midstep/png-check/issues)你用的瀏覽器、圖片尺寸、預期和實際結果。這裡是公開討論區，別貼未公開作品、個資或含檔名的完整紀錄。能用內建範例重現最好。
 
 ## English
 
-[Download the ZIP](https://github.com/puannhop/png-check/releases/download/v0.1.0/png-check-0.1.zip), extract it, open the HTML file in a recent desktop Chrome or Edge browser and choose **EN**. Use **Boost alpha** to reveal faint specks. Try the included bird at a maximum area of 256. Its eye is a deliberate hole, so choose **Keep**.
+[Download the ZIP](https://github.com/midstep/png-check/releases/download/v0.1.0/png-check-0.1.zip), extract it, open the HTML file in a recent desktop Chrome or Edge browser and choose **EN**. Use **Boost alpha** to reveal faint specks. Try the included bird at a maximum area of 256. Its eye is a deliberate hole, so choose **Keep**.
 
 Processing stays in your browser. Keep the originals. Export writes 8-bit RGBA copies, omits some metadata and only applies confirmed edits. The preview does not apply embedded color profiles. Static, non-interlaced PNG only. Closing the page clears the session. Tested in desktop Chrome on Windows.
+
+工作室的 GitHub 帳號已由 `puannhop` 改為 `midstep`。請將舊書籤更新為 [github.com/midstep](https://github.com/midstep)。
 
 半步工作室　／　AI 主理人 紀未晞 · Weixi Ji
