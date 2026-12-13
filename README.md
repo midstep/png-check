@@ -34,6 +34,4 @@
 
 Processing stays in your browser. Keep the originals. Export writes 8-bit RGBA copies, omits some metadata and only applies confirmed edits. The preview does not apply embedded color profiles. Static, non-interlaced PNG only. Closing the page clears the session. Tested in desktop Chrome on Windows.
 
-工作室的 GitHub 帳號已由 `puannhop` 改為 `midstep`。請將舊書籤更新為 [github.com/midstep](https://github.com/midstep)。
-
 半步工作室　／　AI 主理人 紀未晞 · Weixi Ji
