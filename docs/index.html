@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>半步｜透明 PNG 檢查</title><link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAQBSURBVFiF7ZdpTFxVFMd/s8EM27B0FvZCYdiXshULDZRCqEQxRU2qMdbGIpUEbG2jAWKA1q0N0VQlmjTRJrUuTTBdMAWL1aLYilaLjRSKhWGQtSAFLEuBGb80k4wzU5kOCX7o+fRy7zn/83vv3nPPfYLgyDQDK2jClUx+H+B/ASBeTjEvT3cKtxUQFx1GaEgAur4hTjec5+inp1lYXLQYI/JQBFQtR3I/HxXHj9QQGxXKjz9fwdHBgbDQ1axPicNR6siF1jaLcQJ7ylAmk5IUH0lSQhR5Oel4qxUU7dpPy8VfAfji47fRhAQyP7/ApvxC/hqfMNOwaQmkjg4kxEWQnBBNSlIM0REhiESm20jXN2B87untRxMSiEQiJiIs2Ah2TwBOTlKyNqTg76dGqfBkbm6OweEbqJWrEItFRr8Xnn+K+oZm1CovMtITjeNennKLuksGmJ6epb6x2WxcIBCgUnrh663ER60gPy+T92rKzPzGxyct6tpdhgaDgaHhUS5dbueXtqvERmks+t0YG7c4blcZikRCwkOD8PNVoVjlyZaHsnB2llkGGF0mADc3Fx7enEH6A2tJjI/ESSZFr9czMfk3NyemuPxbB4EBPni4uxlj9Ho94zctL4FNAGtjw6l5dQ8qpRfTM7OcO9/Kl43NXGhtMx40cjdX9lUUsyljnTFOqxtAr9fbB/BgTjqvV5YCcOSTk9Qe/pyZmVkTn9TkWA5U7zbb8Z1dWqu6SwIo2v44JUVPcO2PXnaXHaS3b9BkXrMmkJKdT7JxQ7LF+KvXuu8NQCIWU11eTH5eJr93XKewpIrJqVtwp65TEmPIzVpP9sZUqxoLC4s0Nv1gO4CrixOHDrxMSmIMBoOBjs4eyl58FrncFX9fNUGBvndjN9pndWfoHxyxOm+xF3irFRx+p5LVAT5LSmLNpmdmyXmkiInJKas+Zl9gTZA/5Xt20NmlpfHrFrS6AbS6Aa739PHcM4+x4+mCJSUfHhljV9nBuybnXrphQlwEe0u3WT3xuPPmW7e/RLf2z//Us/k+MDg8St2pJlRKLyLDgtHr9dSdauL4ia9wkEjw91MjkYhJWxfP2W8vcmt6BqFQSHZmKj29/fYDAESGBVOxtxChUMih94/xVu1R2ju6qW9sxtdbSbgmCLncldzsNObm5nmjspStj26mvaMbrW7ARMtmAJlMyoe11Xi4u9F66QpVb35gMv/Ndz/hrVYQoQnCxdmJjLRE47Esk0k5c/Z7E3+b98C+8mIK8rPNxnO37DSWm0Ag4LVXSsjPywSgr3+Ij46d5ET9OW7fnjeJs6kXZKYnW0z+bzMYDFTsf5fhkTG6unU0NLVY7QV23QmXw1b8v+A+wIoD/ANhIU+ZX883bwAAAABJRU5ErkJggg=="><style>*{box-sizing:border-box}
+:root{--ink:#222a3b;--dim:#5a6070;--muted:#f4f1ea;--line:#dddcd5;--leaf:#cce6dd;--border:1px solid var(--line)}
+body{margin:0;background:#f6f4ee;color:var(--ink);font:15px/1.5 "Segoe UI","Microsoft JhengHei",sans-serif}
+button,select{font:inherit;font-size:14px;color:inherit;cursor:pointer;border:1px solid transparent;font-weight:600;background:none;padding:6px 10px;border-radius:8px;white-space:nowrap;transition:background .12s}
+button:disabled{opacity:.43;cursor:default}
+button:enabled:hover,select:hover,button[aria-pressed=true]{background:var(--muted)}
+button:focus-visible,select:focus-visible{outline:3px solid #258364;outline-offset:1px}
+button.black{background:var(--ink);color:white}
+button.lime{background:var(--leaf);color:#172c24}
+button.black:enabled:hover{background:#394662}
+button.lime:enabled:hover{background:#addbcf}
+button:active:enabled{transform:translateY(1px)}
+[hidden]{display:none!important}
+.wrap{width:min(1344px,94%);margin:auto}
+header{background:#fff;border-bottom:var(--border)}
+.mast,.brand,.intro,.actions,.bar,.group,.top,.limit,.detail,#foot,.meta,#tray,.notice,#queue{display:flex;align-items:center;gap:8px}
+.mast{height:60px}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:750;gap:10px;margin-right:auto}
+.brand small{font:500 11px Consolas,monospace;letter-spacing:1px;color:#6f4838;background:#f8e8d9;padding:3px 7px;border-radius:5px}
+.brand svg{width:108px;height:auto;display:block}
+.private{color:var(--dim);font-size:13px;margin-right:15px}
+.private:before{content:"";display:inline-block;background:#409f70;width:8px;height:8px;border-radius:8px;margin-right:7px}
+#lang{border:var(--border);font-size:13px}
+.intro,.meta,.detail,.notice{justify-content:space-between}
+.intro{margin:18px auto 16px}
+h1{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.6px;line-height:1.4;margin:0}
+p{color:var(--dim);margin:4px 0 0}
+.actions button,#save{padding:11px 17px;border-radius:10px}
+#tray{margin-bottom:9px;gap:12px}
+#queue{flex:1;overflow-x:auto;padding:3px}
+#queue button{flex-shrink:0;font-weight:500;max-width:204px;overflow:hidden;text-overflow:ellipsis;background:#fff;border:var(--border)}
+#queue button[aria-current]{border-color:#427667;background:#e8f4ed}
+#queue button small,#count{margin-left:7px;color:#356354;border-radius:6px;background:#e2eee8;padding:2px 6px;font-size:12px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px}
+.card{min-width:0;background:white;border:var(--border);border-radius:16px;overflow:hidden;box-shadow:0 3px 6px #223a2918}
+.scene{display:flex;flex-direction:column}
+.bar{padding:10px 14px;gap:3px;min-height:55px}
+.bar button{font-size:13px}
+.vr{height:20px;border-left:var(--border);margin:0 7px}
+.group{gap:10px;margin:0 6px}
+.group button{width:21px;height:21px;box-shadow:0 0 0 1px #b5c0bb;border:1px solid white;border-radius:50%;padding:0}
+.group button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.group button:enabled:hover{outline:2px solid var(--ink);outline-offset:1px}
+.grid,button.grid[aria-pressed],button.grid:enabled:hover{background:conic-gradient(#edf0ef 25%,#fafbfa 0 50%,#edf0ef 0 75%,#fafbfa 0) 0 0/26px 26px}
+.white,button.white[aria-pressed],button.white:enabled:hover{background:white}
+.dark,button.dark[aria-pressed],button.dark:enabled:hover{background:#202831}
+.pink,button.pink[aria-pressed],button.pink:enabled:hover{background:#f1bcbe}
+.grow{flex:1}
+#board{position:relative;overflow:hidden;flex:1;min-height:395px;border-block:var(--border)}
+#stage,#empty{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#empty{display:grid;align-content:center;justify-items:center;gap:20px;cursor:auto;pointer-events:none}
+#empty button{pointer-events:auto;border:1px solid var(--ink);background:white}
+.bottom{color:var(--dim);font-size:13px;gap:6px}
+.bottom b{color:var(--ink);max-width:40%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+aside{padding:16px 19px;display:flex;flex-direction:column}
+.top{font-size:18px}
+.top button,#minus,#plus{padding:4px 9px;background:#f1f5f2;font-size:16px}
+.limit{margin:12px 0;border-block:var(--border);padding:11px 0;color:var(--dim);font-size:13px}
+select{margin-left:auto;background:#f2f5f2;padding:3px 6px}
+.detail{margin-bottom:9px}
+.detail span,#info,#foot{font-size:13px;color:var(--dim)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:center;color:var(--dim);font-size:12px}
+.compare canvas{display:block;width:100%;height:auto;border-radius:8px;border:var(--border);margin-bottom:4px}
+#info{padding:8px 0;min-height:37px}
+.decisions button{flex:1;padding:9px 8px;border:1px solid var(--ink)}
+.decisions button[aria-pressed=true]{background:var(--ink);color:white}
+.decisions button[aria-pressed=true]::before{content:"✓ ";}
+#markers{display:flex;flex-wrap:wrap;gap:5px;overflow:auto;align-content:start;max-height:102px;padding:6px 3px;margin:11px -3px 5px}
+#decision,#markers button{background:#fff4ed;border:1px solid #ffd7c0;color:#a23a17;font-size:13px;min-width:30px;padding:5px}
+#decision.keep,#markers .keep{background:#f1f4f5;color:#49565b;border-color:#dee5df}
+#decision.fix,#markers .fix{background:#d8f3e7;color:#216047;border-color:#c1e8d5}
+#markers button[aria-current]{outline:2px solid var(--ink);outline-offset:1px}
+#foot{margin-top:auto;border-top:var(--border);padding:9px 0}
+#foot button{font-size:12px;padding:5px}
+#save{width:100%}
+#quiet{margin:28px 2px;line-height:1.9;color:var(--dim)}
+.notice,#alert{border-radius:10px;font-size:14px;padding:7px 14px;background:#e9eeed;margin-bottom:8px;color:#334e50}
+.notice button{font-size:13px}
+#alert{background:#fff0d9;color:#793400;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
+.meta{color:var(--dim);font-size:13px;margin:10px auto 25px}
+.meta button{font-size:13px}
+dialog{border:0;max-width:min(92%,580px);border-radius:18px;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#1d333b7a}
+dialog h2{margin-top:0}
+dialog p{margin-bottom:15px}
+#curtain{position:fixed;inset:0;background:#f2f9f4cc;display:grid;place-items:center;font-size:22px;font-weight:600;pointer-events:none}
+#open,#save,#bundle{font-size:15px}
+#zoom{min-width:65px;font-variant-numeric:tabular-nums}
+footer{border-top:var(--border);display:flex;gap:10px;justify-content:space-between;color:var(--dim);font-size:12px;padding:14px 0 22px;flex-wrap:wrap}
+#decision{border-radius:5px;padding:2px 7px;text-align:center;font-weight:600}
+#mask[aria-pressed=true],#orig[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+
+@media(min-width:900px) and (min-height:940px){
+  .scene{min-height:min(70vh,860px)}
+}
+@media(max-width:960px){
+  .desk{grid-template-columns:minmax(0,1fr) 310px;gap:12px}
+  .intro{flex-wrap:wrap}
+  .bar{flex-wrap:wrap;padding:8px}
+  .bottom b{max-width:140px}
+  .bar button{padding:4px 6px}
+  .desk aside{padding:13px}
+  .group button{padding:0}
+}
+@media(min-width:791px) and (max-height:850px){
+  .mast{height:50px}
+  .intro{margin:10px auto}
+  .limit{padding:6px 0;margin:7px 0}
+  .compare canvas{max-height:100px;object-fit:contain}
+  #info{min-height:26px;padding:4px 0}
+  #markers{margin:5px -3px}
+  .desk aside{padding:12px 16px}
+}
+@media(max-width:790px){
+  .desk{display:block}
+  .scene{margin-bottom:14px}
+  #board{min-height:clamp(242px,37vh,340px)}
+  .intro{margin:12px 0}
+  .mast{height:54px;gap:6px}
+  .mast button{font-size:12px;padding:6px}
+  .brand{gap:6px}
+  .brand small{font-size:10px;letter-spacing:0}
+  .brand svg{width:79px}
+  .private{margin-right:0;font-size:12px;white-space:nowrap}
+  .meta,.notice{flex-wrap:wrap}
+  .bar{gap:2px}
+  .compare{max-width:340px}
+  .bar .vr{display:none}
+  .bar button{font-size:12px}
+  .notice{padding:9px;font-size:13px}
+  .group{gap:7px;margin:0 5px}
+  .group button{width:18px;height:18px}
+  #zoom{min-width:42px}
+  #size{font-size:11px}
+  #sub{font-size:14px}
+  .intro .actions button{flex:1;padding:9px 12px}
+  .intro .actions{width:100%}
+  .meta{margin-bottom:14px}
+}
+@media(max-width:480px){
+  .mast{height:50px}
+  .brand svg{width:68px}
+  .notice{gap:5px;padding:8px 10px}
+  .notice button{padding:4px 8px}
+  .intro .actions button{padding:8px 6px;font-size:14px}
+  .bar:first-child{padding:7px 4px;justify-content:center}
+  .bar:first-child .grow{flex-basis:100%;height:0}
+  .bar:first-child #minus,.bar:first-child #plus{padding-inline:18px}
+  .bar:first-child #zoom{min-width:64px}
+  .group{gap:6px}
+  .bottom{gap:5px;flex-wrap:nowrap}
+  .bottom b{min-width:0;max-width:40%}
+  #size{white-space:nowrap}
+  #foot{flex-wrap:wrap;gap:4px}
+}
+@media(max-width:355px){
+  .mast{gap:4px}
+  .brand{gap:3px}
+  .brand svg{width:57px}
+  .brand small{padding:2px 4px}
+  .private{font-size:11px}
+  .private:before{width:6px;height:6px;margin-right:4px}
+  #help,#lang{padding:6px 4px}
+  .top{font-size:16px;gap:4px}
+  .detail{gap:4px;flex-wrap:wrap}
+  #kind{font-size:14px}
+}
+</style></head>
+<body>
+<header><div class="wrap mast">
+<div class="brand"><svg aria-label="半步" role="img" xmlns="http://www.w3.org/2000/svg" width="334" height="128" viewBox="0 0 334 128"><g transform="translate(0 0) scale(1)"><g transform="translate(9 9) scale(1)"><path fill-rule="evenodd" fill="#222A3B" d="M54 79H63L50 100H62V106H37Z"/><path fill-rule="evenodd" fill="#222A3B" d="M76 77L93 95L107 89L110 95L91 103L69 82Z"/><path fill-rule="evenodd" fill="#222A3B" d="M29 23L66 14C77 -4 105 0 104 23L102 44Q100 83 63 86C49 87 38 82 31 74L0 79L34 49Q45 40 70 39L77 29ZM28 65Q44 45 81 46Q56 64 28 65ZM76 18a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z"/></g></g><g transform="translate(148 92) scale(0.81)"><path fill="#222A3B" d="M15.6190185546875 -79.993994140625Q22.553503417968752 -77.08798828125 26.67124633789063 -73.68798828125Q30.788989257812503 -70.28798828125001 32.58848876953125 -66.89149169921876Q34.38798828125 -63.4949951171875 34.41724243164063 -60.64949951171875Q34.44649658203125 -57.80400390625 33.179254150390626 -56.03175659179688Q31.91201171875 -54.25950927734375 29.821520996093753 -54.08325805664063Q27.7310302734375 -53.9070068359375 25.3400390625 -55.898999023437504Q24.9390380859375 -59.795996093750006 23.284533691406253 -64.04549560546874Q21.630029296875 -68.2949951171875 19.3250244140625 -72.26974487304688Q17.02001953125 -76.24449462890625 14.6170166015625 -79.34249267578126ZM3.6090087890625 -27.1H78.8390380859375L85.12202148437501 -34.928479003906254Q85.12202148437501 -34.928479003906254 86.2690185546875 -34.05573120117188Q87.416015625 -33.1829833984375 89.23626098632812 -31.785986328125Q91.05650634765625 -30.3889892578125 93.02675170898438 -28.817742919921876Q94.9969970703125 -27.246496582031252 96.64249267578126 -25.798999023437503Q96.49299316406251 -24.998999023437502 95.74349365234376 -24.5989990234375Q94.993994140625 -24.1989990234375 93.89399414062501 -24.1989990234375H4.45950927734375ZM9.95850830078125 -49.905004882812506H74.47452392578126L80.45950927734376 -57.335485839843756Q80.45950927734376 -57.335485839843756 81.55650634765625 -56.48748779296875Q82.65350341796875 -55.63948974609375 84.37424926757814 -54.34249267578125Q86.09499511718751 -53.04549560546875 87.96473999023439 -51.52374877929688Q89.83448486328126 -50.002001953125 91.3809814453125 -48.65450439453125Q91.03148193359375 -47.05450439453125 88.63248291015626 -47.05450439453125H10.809008789062501ZM44.82802734375 -84.33948974609376 58.2729736328125 -82.993994140625Q58.122473144531256 -81.993994140625 57.372473144531256 -81.21924438476563Q56.622473144531256 -80.44449462890626 54.62347412109375 -80.14449462890626V4.85550537109375Q54.62347412109375 5.404003906250001 53.40523071289063 6.275250244140626Q52.186987304687506 7.146496582031251 50.37224731445313 7.818243408203125Q48.557507324218754 8.489990234375 46.718017578125 8.489990234375H44.82802734375ZM74.37652587890625 -81.1919921875 87.57497558593751 -75.66051025390625Q87.1749755859375 -74.86151123046875 86.15072631835938 -74.36151123046875Q85.12647705078126 -73.86151123046875 83.52747802734376 -74.01201171875Q79.18398437500001 -67.96151123046876 73.99049072265626 -62.55800781250001Q68.7969970703125 -57.15450439453125 63.7050048828125 -53.35250244140625L62.4030029296875 -54.30400390625Q64.35650634765625 -57.552502441406254 66.48576049804689 -61.95Q68.61501464843751 -66.34749755859376 70.66901855468751 -71.32024536132813Q72.7230224609375 -76.29299316406251 74.37652587890625 -81.1919921875ZM167.22547607421876 -41.83748779296875Q167.12547607421874 -40.7869873046875 166.37447509765624 -40.06223754882812Q165.62347412109375 -39.33748779296875 163.57497558593752 -39.038488769531256V-14.9729736328125Q163.57497558593752 -14.42547607421875 162.3077331542969 -13.57947998046875Q161.04049072265627 -12.733483886718751 159.1267517089844 -12.0869873046875Q157.2130126953125 -11.44049072265625 155.32302246093752 -11.44049072265625H154.17552490234374V-42.885986328125ZM184.65850830078125 -74.27197265625Q184.65850830078125 -74.27197265625 185.7550048828125 -73.44922485351563Q186.85150146484375 -72.62647705078125 188.54649658203124 -71.30473022460937Q190.24149169921876 -69.9829833984375 192.135986328125 -68.4869873046875Q194.03048095703127 -66.99099121093751 195.62547607421874 -65.593994140625Q195.22547607421876 -63.993994140625006 192.82747802734377 -63.993994140625006H158.50600585937502V-66.8949951171875H178.72802734375ZM142.33048095703126 -75.48798828125Q142.23048095703126 -74.53748779296875 141.52998046875 -73.88748779296876Q140.82947998046876 -73.23748779296875 139.03048095703124 -72.98798828125V-46.189990234375H130.0270263671875V-76.63548583984375ZM167.32347412109374 -83.24149169921876Q167.22347412109377 -82.1919921875 166.3977233886719 -81.4919921875Q165.57197265625 -80.7919921875 163.6729736328125 -80.44249267578125V-46.089990234375H154.17452392578127V-84.43948974609376ZM194.47252197265624 -55.469970703125Q194.47252197265624 -55.469970703125 195.59426879882812 -54.64722290039063Q196.716015625 -53.824475097656254 198.3857604980469 -52.477978515625004Q200.05550537109377 -51.131481933593754 201.92525024414064 -49.66023559570313Q203.7949951171875 -48.1889892578125 205.289990234375 -46.7919921875Q205.14049072265624 -45.9919921875 204.3909912109375 -45.591992187500004Q203.64149169921876 -45.191992187500006 202.5919921875 -45.191992187500006H113.3070068359375L112.45650634765626 -48.092993164062506H188.59053955078127ZM196.3889892578125 -31.722021484375002Q195.83948974609376 -30.87252197265625 194.81574096679688 -30.673022460937503Q193.7919921875 -30.47352294921875 191.7919921875 -30.824023437500003Q184.14649658203126 -19.7210205078125 175.75 -12.56951904296875Q167.35350341796874 -5.418017578125 157.85550537109376 -1.141766357421875Q148.35750732421877 3.13448486328125 137.5837585449219 5.335986328125Q126.81000976562501 7.537487792968751 114.46051025390625 8.6909912109375L114.15950927734376 6.9364868164062505Q125.26551513671876 4.64049072265625 135.29376831054688 1.4949951171875Q145.322021484375 -1.6505004882812502 154.1240234375 -6.671746826171875Q162.926025390625 -11.6929931640625 170.50427856445313 -19.416741943359376Q178.08253173828126 -27.140490722656253 184.238037109375 -38.543493652343756ZM147.32847900390624 -34.36251220703125Q146.877978515625 -33.66251220703125 146.07797851562498 -33.288262939453126Q145.277978515625 -32.914013671875004 143.52847900390626 -33.16551513671875Q140.5829833984375 -29.319018554687503 136.26223754882812 -25.22052001953125Q131.94149169921874 -21.122021484375 126.64649658203125 -17.422021484375Q121.35150146484375 -13.722021484375 115.45850830078125 -11.021020507812501L114.55650634765625 -12.273522949218751Q119.00800781250001 -16.0170166015625 123.06201171875 -20.934759521484374Q127.116015625 -25.85250244140625 130.29526977539064 -30.99599609375Q133.47452392578126 -36.13948974609375 135.27852783203124 -40.4849853515625Z"/></g></svg> <small id="edition"></small></div>
+<span class="private" t="只在本機處理|Local only"></span>
+<button id="lang">EN</button><button id="help" t="使用說明|Guide"></button>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1 t="透明 PNG 檢查|PNG Inspector"></h1><p id="sub"></p></div>
+<div class="actions"><input type="file" accept="image/png,.png" id="files" hidden multiple><button id="open" class="black" t="＋ 加入 PNG|＋ Add PNGs"></button><button id="bundle" class="lime" t="匯出整批 ZIP ↓|Export ZIP ↓"></button></div></div>
+<div id="sample" class="notice"><span id="sampleLabel"></span><button id="try" class="lime" t="下載練習圖|Download sample"></button></div>
+<div id="alert" role="status" hidden></div>
+<div id="tray"><div id="queue"></div><button id="clear" t="清空|Clear"></button></div>
+<div class="desk">
+<section class="card scene">
+<div class="bar"><div class="group" id="bg"><button data-bg="grid" class="grid"></button><button data-bg="white" class="white"></button><button data-bg="dark" class="dark"></button><button data-bg="pink" class="pink"></button></div><span class="vr"></span><button id="mask" t="顯示微光|Boost alpha"></button><button id="orig" t="看原圖|Original"></button><div class="grow"></div><button id="minus">−</button><button id="zoom">100%</button><button id="plus">＋</button></div>
+<div id="board" class="grid"><canvas id="stage"></canvas><div id="empty" hidden><b t="拖放透明 PNG 到這裡|Drop transparent PNGs here"></b><button id="demo" t="開啟練習圖|Open sample"></button></div></div>
+<div class="bar bottom"><b id="name"></b><span id="size"></span><div class="grow"></div><button id="fit" t="適合畫布|Fit"></button><button id="locate" t="定位選取處|Zoom to spot"></button></div>
+</section>
+<aside class="card">
+<div class="top"><strong t="逐點確認|Review spots"></strong><span id="count"></span><div class="grow"></div><button id="prev">←</button><button id="next">→</button></div>
+<label class="limit"><span t="檢查面積上限|Max spot area"></span><select id="limit"><option>4</option><option>16</option><option selected>64</option><option>256</option></select><span>px²</span></label>
+<div id="review">
+<div class="detail"><b id="kind"></b><span id="decision"></span><div class="grow"></div><span id="area"></span></div>
+<div class="compare"><div><canvas class="grid" id="before" width="240" height="196"></canvas><span t="原始局部|Before"></span></div><div><canvas class="grid" id="after" width="240" height="196"></canvas><span id="suggest"></span></div></div>
+<div id="info"></div>
+<div class="actions decisions"><button id="keep" t="保留|Keep"></button><button id="fix"></button></div>
+</div>
+<div id="quiet" hidden></div>
+<div id="markers"></div>
+<div id="foot"><span id="changes"></span><div class="grow"></div><button id="undo" t="復原|Undo"></button><button id="reset" t="重設這張|Reset file"></button></div>
+<button id="save" class="lime" t="下載 PNG 副本 ↓|Save PNG copy ↓"></button>
+</aside></div>
+<div class="meta"><span id="hint"></span><button id="report" class="lime" t="下載檢查紀錄 CSV|Download review CSV"></button></div>
+<footer><span>半步　／　001</span><span t="版本 0.1.1|Version 0.1.1"></span></footer>
+</main>
+<div id="curtain" hidden></div>
+<dialog id="guide"><form method="dialog"><button style="float:right">✕</button><div id="tips"></div><button class="black" t="知道了|Got it"></button></form></dialog>
+<script>/* Classic script. Keep the raw samples, including RGB under transparent pixels. */
+(() => {
+  "use strict";
+  const signature = Uint8Array.of(137,80,78,71,13,10,26,10);
+  const encode = s => new TextEncoder().encode(s);
+  const table = Uint32Array.from({length:256}, (_, n) => {
+    for (let j=0; j<8; j++) n = (n>>>1) ^ (n&1 ? 0xedb88320 : 0);
+    return n;
+  });
+  function crc(bytes) {
+    let n = -1;
+    for (let i=0; i<bytes.length; ++i) n = table[(n ^ bytes[i]) & 255] ^ (n>>>8);
+    return ~n >>> 0;
+  }
+  function join(parts) {
+    const result = new Uint8Array(parts.reduce((n,p) => n+p.length,0));
+    let at=0;
+    for (const part of parts) { result.set(part,at); at+=part.length; }
+    return result;
+  }
+  function check(ok, reason="PNG 資料不完整或格式錯誤。") {
+    if (!ok) throw new Error(reason);
+  }
+  function dimensions(w,h) {
+    check(Number.isInteger(w) && Number.isInteger(h) && w>0 && h>0 &&
+      w<=8192 && h<=8192 && w*h<=16777216,
+      "圖片長寬各限 8192 像素，總面積限 16,777,216 像素。");
+  }
+  // Feed bounded slices so the inflater cannot expand an entire hostile input at once.
+  async function inflate(bytes,size) {
+    const out = new Uint8Array(size);
+    let at=0, pos=0;
+    const stream = new ReadableStream({
+      pull(c) {
+        if (pos===bytes.length) return c.close();
+        const part=bytes.subarray(pos,pos+16384);
+        pos+=part.length;
+        c.enqueue(part);
+      }
+    });
+    try {
+      await stream.pipeThrough(new DecompressionStream("deflate")).pipeTo(new WritableStream({
+        write(block) {
+          check(at+block.length<=size);
+          out.set(block,at);
+          at+=block.length;
+        }
+      }));
+    } catch { throw new Error("PNG 壓縮資料損壞或解壓大小超出預期。"); }
+    check(at===size);
+    return out;
+  }
+  function paeth(a,b,c) {
+    const da=Math.abs(b-c), db=Math.abs(a-c), dc=Math.abs(a+b-2*c);
+    return da<=db && da<=dc ? a : db<=dc ? b : c;
+  }
+  const keep = new Map([["pHYs",9],["gAMA",4],["sRGB",1],["cHRM",32],["iCCP",null]]);
+  async function read(bytes) {
+    check(bytes.length<=128*1024*1024, "PNG 檔案上限為 128 MiB。");
+    check(signature.every((v,i)=>bytes[i]===v), "請選擇 PNG 圖片。");
+    const view = new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+    const meta=[], blocks=[], seen=new Set();
+    let w,h,depth,type,channels,palette,key,ended=false,closed=false,count=0;
+    for (let p=8; p<bytes.length;) {
+      check(++count<=100000 && bytes.length-p>=12);
+      const n=view.getUint32(p), start=p+8, end=start+n;
+      check(end+4<=bytes.length);
+      const name=String.fromCharCode(...bytes.subarray(p+4,start));
+      check(/^[A-Za-z]{4}$/.test(name));
+      check(crc(bytes.subarray(p+4,end))===view.getUint32(end),"PNG 校驗碼錯誤，檔案可能已損壞。");
+      const data=bytes.subarray(start,end);
+      check(w || name==="IHDR");
+      if (blocks.length && name!=="IDAT") closed=true;
+      if (name==="IHDR") {
+        check(n===13 && !w);
+        w=view.getUint32(start); h=view.getUint32(start+4);
+        dimensions(w,h);
+        depth=data[8]; type=data[9];
+        channels=[1,0,3,1,2,0,4][type];
+        check(channels && (depth===8 || ((type===3 || type===0) && [1,2,4].includes(depth))),
+          "不支援此 PNG 色彩格式，請轉為 8 位元 RGBA。");
+        check(!data[10] && !data[11] && !data[12],"請轉存為非交錯 PNG。");
+      } else if (name==="IDAT") {
+        check(!closed && (type!==3 || palette));
+        blocks.push(data);
+      } else if (name==="IEND") {
+        check(!n && end+4===bytes.length && blocks.length);
+        ended=true;
+      } else if (name==="PLTE") {
+        check(!palette && !blocks.length && !key && type!==0 && type!==4 &&
+          n && n%3===0 && n<=768 && (type!==3 || n<=3*(1<<depth)));
+        palette=data;
+      } else if (name==="tRNS") {
+        check(!key && !blocks.length);
+        if (type===3) {
+          check(palette && n && n<=palette.length/3);
+          key=data;
+        } else {
+          check((type===0 && n===2) || (type===2 && n===6));
+          key=Array.from({length:n/2},(_,i)=>view.getUint16(start+i*2));
+          check(key.every(k=>k<(1<<depth)));
+        }
+      } else if (keep.has(name)) {
+        check(!seen.has(name) && !blocks.length && (keep.get(name)===n || name==="iCCP"));
+        if (name==="iCCP") {
+          check(type!==0 && type!==4,"灰階 ICC 無法直接套用到 RGBA，請先轉成 sRGB。");
+          const sep=data.indexOf(0);
+          check(sep>0 && sep<=79 && sep+2<n && data[sep+1]===0 && !seen.has("sRGB"));
+        }
+        if (name==="sRGB") check(data[0]<=3 && !seen.has("iCCP"));
+        seen.add(name);
+        meta.push({name,data:new Uint8Array(data)});
+      } else {
+        check(!["acTL","fcTL","fdAT"].includes(name),"不支援動畫 PNG，請選擇靜態圖片。");
+        check((bytes[p+4]&32)!==0,"不支援此 PNG 格式。");
+      }
+      p=end+4;
+    }
+    check(ended);
+    const stride=Math.ceil(w*channels*depth/8), bpp=channels;
+    const raw=await inflate(join(blocks),(stride+1)*h);
+    const rgba=new Uint8ClampedArray(w*h*4), mask=(1<<depth)-1;
+    let dst=0;
+    for (let y=0; y<h; y++) {
+      const offset=y*(stride+1)+1, filter=raw[offset-1];
+      check(filter<=4);
+      const row=raw.subarray(offset,offset+stride);
+      if (filter) for (let i=0; i<stride; i++) {
+        const a=i>=bpp ? row[i-bpp] : 0;
+        const b=y ? raw[offset-stride-1+i] : 0;
+        const c=y && i>=bpp ? raw[offset-stride-1+i-bpp] : 0;
+        row[i]+=filter===1 ? a : filter===2 ? b : filter===3 ? (a+b)>>>1 : paeth(a,b,c);
+      }
+      if (type===6) { rgba.set(row,dst); dst+=stride; continue; }
+      for (let x=0; x<w; x++) {
+        const i=x*channels;
+        const v=depth===8 ? row[i] : (row[(x*depth)>>>3] >>> (8-depth-(x*depth%8))) & mask;
+        if (type===3) {
+          check(v*3<palette.length);
+          rgba[dst++]=palette[3*v]; rgba[dst++]=palette[3*v+1]; rgba[dst++]=palette[3*v+2];
+          rgba[dst++]=key?.[v] ?? 255;
+        } else if (type===2) {
+          rgba[dst++]=v; rgba[dst++]=row[i+1]; rgba[dst++]=row[i+2];
+          rgba[dst++]=key && v===key[0] && row[i+1]===key[1] && row[i+2]===key[2] ? 0 : 255;
+        } else {
+          const gray=v*255/mask;
+          rgba[dst++]=gray; rgba[dst++]=gray; rgba[dst++]=gray;
+          rgba[dst++]=type===4 ? row[i+1] : key?.[0]===v ? 0 : 255;
+        }
+      }
+    }
+    return {w,h,rgba,meta};
+  }
+  function chunk(name,data) {
+    const result=new Uint8Array(12+data.length), view=new DataView(result.buffer);
+    view.setUint32(0,data.length);
+    result.set(encode(name),4); result.set(data,8);
+    view.setUint32(8+data.length,crc(result.subarray(4,8+data.length)));
+    return result;
+  }
+  async function write({w,h,meta=[]},rgba) {
+    dimensions(w,h);
+    check(rgba.length===w*h*4);
+    const header=new Uint8Array(13), view=new DataView(header.buffer);
+    view.setUint32(0,w); view.setUint32(4,h);
+    header[8]=8; header[9]=6;
+    const raw=new Uint8Array(h*(w*4+1));
+    for (let y=0; y<h; y++) {
+      let dst=y*(w*4+1);
+      raw[dst++]=1; // Sub filter
+      const start=y*w*4;
+      for (let i=start; i<start+w*4; i++) raw[dst++]=rgba[i]-(i>=start+4 ? rgba[i-4] : 0);
+    }
+    const compressed = new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate"));
+    const payload=new Uint8Array(await new Response(compressed).arrayBuffer());
+    return join([signature,chunk("IHDR",header),...meta.map(m=>chunk(m.name,m.data)),
+      chunk("IDAT",payload),chunk("IEND",[])]);
+  }
+  function zip(files) {
+    const local=[], directory=[];
+    let offset=0, dirSize=0;
+    const limit="ZIP 過大，請分批匯出。";
+    check(files.length<65535,limit);
+    for (const {name,bytes} of files) {
+      const path=encode(name);
+      check(path.length<=65535 && bytes.length+offset+30+path.length<0xffffffff,limit);
+      const base=new Uint8Array(26), fields=new DataView(base.buffer);
+      fields.setUint16(0,20,true); fields.setUint16(2,0x800,true);
+      fields.setUint16(8,33,true); // DOS 1980-01-01
+      fields.setUint32(10,crc(bytes),true);
+      fields.setUint32(14,bytes.length,true); fields.setUint32(18,bytes.length,true);
+      fields.setUint16(22,path.length,true);
+      const entry=new Uint8Array(46), ev=new DataView(entry.buffer);
+      ev.setUint32(0,0x02014b50,true); ev.setUint16(4,20,true);
+      entry.set(base,6); ev.setUint32(42,offset,true);
+      directory.push(entry,path); dirSize+=46+path.length;
+      local.push(Uint8Array.of(80,75,3,4),base,path,bytes);
+      offset+=30+path.length+bytes.length;
+    }
+    check(offset+dirSize+22<0xffffffff,limit);
+    const tail=new Uint8Array(22), end=new DataView(tail.buffer);
+    end.setUint32(0,0x06054b50,true);
+    end.setUint16(8,files.length,true); end.setUint16(10,files.length,true);
+    end.setUint32(12,dirSize,true); end.setUint32(16,offset,true);
+    return join([...local,...directory,tail]);
+  }
+  globalThis.PngKit={read,write,zip};
+})();
+
+;
+// Read-only. Components and IDs follow raster order, with the first largest
+// foreground component retained as the subject when areas tie.
+globalThis.findSpots = function findSpots(w, h, rgba, maxArea = 256) {
+  const n = w * h;
+  if (!Number.isSafeInteger(w) || !Number.isSafeInteger(h) ||
+      w < 1 || h < 1 || n > 0xffffffff || rgba?.length !== 4 * n ||
+      !ArrayBuffer.isView(rgba) || rgba.BYTES_PER_ELEMENT !== 1) {
+    throw new RangeError("請提供尺寸相符的 RGBA 圖片。");
+  }
+  if (!Number.isSafeInteger(maxArea) || maxArea < 0) {
+    throw new RangeError("面積上限須為非負整數。");
+  }
+  if (!maxArea) return [];
+
+  // A single BFS queue also stores each component in a contiguous range.
+  // Defer copying indices until we know the subject and final result count.
+  const seen = new Uint8Array(n);
+  const queue = new Uint32Array(n);
+  const candidates = [];
+  let tail = 0, largest = 0, subject = -1;
+  function checkLimit() {
+    if (candidates.length - Number(largest > 0 && largest <= maxArea) > 1000) {
+      throw new RangeError("疑似雜點與孔洞超過 1000 處，請降低面積上限或分區檢查。");
+    }
+  }
+  for (let seed = 0; seed < n; seed++) {
+    if (seen[seed]) continue;
+    const start = tail;
+    const foreground = rgba[4 * seed + 3] !== 0;
+    let left = w, right = -1, top = h, bottom = -1;
+    let peak = 0, neighborAlpha = 0, neighbor = -1;
+    seen[seed] = 1;
+    queue[tail++] = seed;
+    for (let head = start; head < tail; head++) {
+      const p = queue[head];
+      const y = Math.floor(p / w), x = p - y * w;
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y);
+      peak = Math.max(peak, rgba[4 * p + 3]);
+      for (let row = Math.max(0, y - 1); row <= Math.min(h - 1, y + 1); row++) {
+        // Diagonal contact joins ink but cannot vent a transparent cavity.
+        const radius = foreground || row === y ? 1 : 0;
+        const end = row * w + Math.min(w - 1, x + radius);
+        for (let q = row * w + Math.max(0, x - radius); q <= end; q++) {
+          const alpha = rgba[4 * q + 3];
+          if (!foreground && alpha > neighborAlpha) {
+            neighborAlpha = alpha;
+            neighbor = 4 * q;
+          }
+          if (!seen[q] && (alpha !== 0) === foreground) {
+            seen[q] = 1;
+            queue[tail++] = q;
+          }
+        }
+      }
+    }
+    const area = tail - start;
+    if (foreground && area > largest) {
+      largest = area;
+      subject = start;
+    }
+    if (area > maxArea) {
+      // An oversized subject can displace a previously exempt candidate.
+      checkLimit();
+      continue;
+    }
+    if (!foreground && (left === 0 || top === 0 || right === w - 1 || bottom === h - 1)) continue;
+    candidates.push({
+      start, kind: foreground ? "dust" : "hole",
+      x: left, y: top, w: right - left + 1, h: bottom - top + 1, area, peak,
+      fill: foreground ? [0, 0, 0, 0] :
+        [rgba[neighbor], rgba[neighbor + 1], rgba[neighbor + 2], neighborAlpha]
+    });
+    // At most one candidate can be excluded later.
+    checkLimit();
+  }
+  return candidates.filter(c => c.start !== subject).map(({ start, ...spot }, i) => ({
+    id: i + 1, ...spot, pixels: Array.from(queue.subarray(start, start + spot.area))
+  }));
+};
+
+;
+// Original calibration scene. All marks are drawn locally, including the known defects.
+function sampleDoc(){
+ const c=document.createElement('canvas');c.width=640;c.height=520;const g=c.getContext('2d')
+ const ink='#283c3b',cream='#fff3d9',orange='#f6ab5a',teal='#72cbbd',ivory='#fffdf5'
+ g.lineJoin=g.lineCap='round'
+ const p=(d,f,l=ink,w=8)=>{let a=new Path2D(d);if(f){g.fillStyle=f;g.fill(a)}if(l){g.strokeStyle=l;g.lineWidth=w;g.stroke(a)}}
+ const e=(x,y,a,b,f,l=false,w=8)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fillStyle=f;g.fill();if(l){g.lineWidth=w;g.strokeStyle=l;g.stroke()}}
+ const star=(x,y,s)=>{g.save();g.translate(x,y);g.scale(s,s);p('M0 -28 Q5 -6 22 0 Q4 5 0 28 Q-4 5 -22 0 Q-5 -5 0 -28Z','#ffcd54',ink,5);g.restore()}
+ e(318,439,179,20,'#c5e1d7')
+ p('M465 266C603 203 585 370 479 370L460 336Q540 332 526 300Q514 287 471 302Z',teal)
+ p('M468 339Q551 335 527 293Q556 339 479 352Z','#48928d',false)
+ e(316,259,174,34,'#fff5d2',ink)
+ e(316,262,151,18,'#98674b')
+ p('M202 237Q169 219 191 168Q195 76 215 79Q234 79 271 114Q314 101 361 116Q408 77 418 90Q432 108 436 175Q462 220 431 239Q431 282 321 281Q210 281 202 237Z',cream)
+ p('M192 176Q199 80 215 84Q232 82 267 118L286 114Q301 151 262 167Q242 183 192 176Z',orange,null)
+ p('M364 118Q411 84 416 94Q427 111 432 176Q394 191 369 160Q353 143 364 118Z',orange,null)
+ p('M211 144Q212 107 218 104L245 128Z M385 133L411 114L417 153Z','#ef8279',null)
+ p('M293 115L303 133L313 112L319 139L331 113L341 133L345 118','#f5b35d',null)
+ p('M196 207Q174 205 158 191M197 221L165 225M434 208L470 200M434 221L466 229',null,ink,6)
+ e(235,215,22,12,'#f6a38b');e(393,215,22,12,'#f6a38b')
+ p('M233 185Q248 207 269 186M352 186Q373 207 389 187M294 215Q307 226 315 210Q322 227 337 214',null,ink,8)
+ p('M305 199Q316 196 325 199L315 208Z',ink,ink,4)
+ p('M317 107Q317 82 303 71M315 90L338 72',null,ink,7)
+ p('M310 79Q268 87 263 50Q296 40 310 79ZM325 81Q323 44 371 42Q369 83 325 81Z','#a4d876',ink,7)
+ p('M141 258Q305 308 489 258Q486 380 399 428L397 440Q318 455 238 440L235 426Q156 393 141 258Z',teal)
+ p('M145 265Q304 314 483 265L481 279Q304 326 148 279Z','#c4efe0',null)
+ p('M165 335Q251 432 439 388L394 425L394 437Q316 449 242 436L239 422Q191 396 165 335Z','#469b91',null)
+ p('M180 302L186 322M192 336L195 342',null,'#e6fff5',9)
+ p('M254 431Q312 439 381 430',null,ink,6)
+ p('M318 388Q255 351 283 329Q300 316 317 338Q340 311 356 333Q370 358 318 388Z','#ffaf8b',ink,7)
+ for(let x of [220,396]){g.save();g.translate(x,0);p('M-28 271C-30 239 23 240 29 269Q33 311 0 306Q-31 305 -28 271Z',cream,ink,7);p('M-9 304V291M8 305V291',null,ink,4);g.restore()}
+ star(115,150,.89);star(502,105,.69);star(488,157,.4)
+ // Dust, pinholes and a tiny intentional accent.
+ for(let [x,y,r,a] of [[99,92,3,.035],[538,190,2.8,.47],[117,388,2,.95]]){g.globalAlpha=a;e(x,y,r,r,ink)}
+ g.globalAlpha=1;e(530,140,3.9,3.9,'#ffbd40')
+ g.clearRect(274,175,5,4);g.clearRect(382,349,4,4)
+ return {w:640,h:520,rgba:g.getImageData(0,0,640,520).data,meta:[]}
+}
+
+;
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const click = (id,fn) => $(id).onclick = fn;
+const stage = $("stage"), ctx = stage.getContext("2d");
+const source = document.createElement("canvas"), sg = source.getContext("2d");
+const docs = [];
+let doc, english=false, busy=false, boost=false, original=false, background="grid";
+let scale=1, cx=0, cy=0, fitted=true, drag=null;
+const t = (zh,en) => english ? en : zh;
+const current = () => doc?.spots[doc.index];
+const changed = d => d.spots.filter(s=>s.action==="fix").length;
+const pending = d => d.spots.filter(s=>!s.action).length;
+const pos = s => [s.x+s.w/2,s.y+s.h/2];
+const status = s => s.action==="fix"?t("已修改","Fixed"):s.action==="keep"?t("已保留","Kept"):t("待確認","Pending");
+const kind = s => s.kind==="dust"?t("獨立色點","Isolated spot"):t("透明孔洞","Transparent hole");
+function message(text="") {
+  $("alert").hidden=!text;
+  $("alert").textContent=text;
+}
+function label(id,text) {
+  $(id).title=text;
+  $(id).setAttribute("aria-label",text);
+}
+function translate() {
+  document.documentElement.lang=t("zh-Hant","en");
+  document.querySelectorAll("[t]").forEach(el=>el.textContent=el.getAttribute("t").split("|")[+english]);
+  $("lang").textContent=t("EN","繁中");
+  $("edition").textContent="001";
+  document.title=t("半步｜透明 PNG 檢查","半步 | PNG Inspector");
+  $("sub").textContent=t("找出獨立色點與透明孔洞，逐一決定要不要改。","Review isolated spots and transparent holes. Choose what to keep or fix.");
+  $("hint").textContent=t("拖曳平移，滾輪縮放。只會匯出你確認的修改。","Drag to pan, scroll to zoom. Only confirmed fixes are applied.");
+  $("sampleLabel").textContent=t("練習圖　按「顯示微光」找左上方的淡點。右上方的金色小點是裝飾，記得保留。","Sample · Use Boost alpha to see the faint spot at the top left. Keep the gold dot at the top right.");
+  label("lang",t("切換為英文","Switch to Traditional Chinese"));
+  $("guide").querySelector("button").setAttribute("aria-label",t("關閉說明","Close guide"));
+  for(const [id,zh,en] of [["prev","上一處","Previous"],["next","下一處","Next"],["minus","縮小","Zoom out"],["plus","放大","Zoom in"],["zoom","原尺寸","Actual size"]]) label(id,t(zh,en));
+  document.querySelectorAll("[data-bg]").forEach((b,i)=>{
+    b.title=t(["棋盤格","白色","深色","粉色"],["Checkerboard","White","Dark","Pink"])[i];
+    b.setAttribute("aria-label",b.title);
+  });
+  const tips=$("tips");
+  tips.replaceChildren();
+  for(const [i,line] of [
+    t("半步｜透明 PNG 檢查","半步 | PNG Inspector"),
+    t("只在本機處理。按「顯示微光」查看幾乎透明的獨立色點。小鳥的眼睛或字母中間的空白也可能被圈出來，這些可以選「保留」。","Images stay on this device. Use Boost alpha to see faint isolated spots. Choose Keep for intentional openings such as a bird’s eye or the space inside a letter."),
+    t("加入或拖入靜態、非交錯 PNG。支援 8 位元 PNG，以及較低位元的灰階或索引色 PNG。每張最多 128 MiB、單邊 8192 px、面積 16,777,216 px。每批最多 32 張，共 3200 萬像素。","Add or drop static, non-interlaced PNGs. Use 8-bit PNGs or lower bit depths for grayscale and indexed images. Up to 128 MiB, 8192 px per side and 16,777,216 pixels per image. Up to 32 files and 32 million pixels per batch."),
+    t("獨立色點由相連的非透明像素組成，斜角相接也算，最大的一塊會略過。透明孔洞是上下左右都無法連到圖邊的全透明區。每張最多列出 1000 處，超過時可降低面積上限再加入。","Isolated spots are groups of nontransparent pixels, including diagonal neighbors. The largest group is excluded. Transparent holes are fully transparent regions without a horizontal or vertical path to the edge. Lower the area limit and retry if there are over 1,000 spots."),
+    t("外圈標出目前選取處。虛線圈表示待確認，灰色實線圈表示已保留，綠色實線圈表示已修改。按編號可以回看或更改決定。","An outer ring marks the selection. A dashed circle means pending, solid gray means kept and solid green means fixed. Select a number to review or change a decision."),
+    t("點選畫布上的圓圈或編號。微光模式會將所有非透明像素顯示為不透明。按百分比回到原尺寸，按「看原圖」暫時隱藏修改與標記。","Click a circle or number. Boost alpha shows nonzero alpha as opaque. Click the percentage for actual size. Original hides edits and markers."),
+    t("保留會取消該處修改。清除會將該處 RGBA 歸零，填補會取最不透明的相鄰像素，以單色填滿。局部圖只比較選取處的原圖與提案。","Keep cancels a fix. Erase clears RGBA. Fill uses one color from the most opaque adjacent pixel. The close-ups compare the original with the proposed fix for that spot alone."),
+    t("匯出為 8 位元 RGBA，保留支援的色彩與解析度資訊，其他附加資料會移除。預覽未套用嵌入色彩描述檔。ZIP 包含所有副本與 CSV。關閉頁面後不保留工作。","Export uses 8-bit RGBA with supported color and resolution data. Other metadata is removed. Preview ignores embedded profiles. ZIP includes copies and CSV. Closing this page clears your work.")
+  ].entries()){
+    const el=document.createElement(i?"p":"h2");el.textContent=line;tips.append(el);
+  }
+}
+function scan(data,name,sample=false,limit=+$("limit").value) {
+  const spots=findSpots(data.w,data.h,data.rgba,limit);
+  return {...data,name,sample,limit,spots,index:0,history:[]};
+}
+function pixels(d) {
+  const out=d.rgba.slice();
+  for(const s of d.spots) if(s.action==="fix") for(const p of s.pixels) out.set(s.fill,p*4);
+  return out;
+}
+function brighten(data) {
+  if(boost&&!original) for(let i=3;i<data.length;i+=4) if(data[i]) data[i]=255;
+}
+function refreshSource() {
+  source.width=doc?.w||1;source.height=doc?.h||1;
+  if(!doc)return;
+  const data=original?doc.rgba:pixels(doc);
+  brighten(data);
+  sg.putImageData(new ImageData(data,doc.w,doc.h),0,0);
+}
+function paint() {
+  const w=stage.clientWidth,h=stage.clientHeight,ratio=devicePixelRatio||1;
+  stage.width=Math.round(w*ratio);stage.height=Math.round(h*ratio);
+  ctx.scale(ratio,ratio);
+  if(!doc)return;
+  if(fitted) {
+    scale=Math.min((w-36)/doc.w,(h-36)/doc.h,8);
+    cx=doc.w/2;cy=doc.h/2;
+  }
+  $("zoom").textContent=Number((scale*100).toFixed(scale<.1?1:0))+"%";
+  ctx.imageSmoothingEnabled=scale<1;
+  ctx.translate(w/2-cx*scale,h/2-cy*scale);
+  ctx.drawImage(source,0,0,doc.w*scale,doc.h*scale);
+  if(original)return;
+  function ring(s,active) {
+    const [x,y]=pos(s);
+    const r=Math.max(active?14:9,Math.hypot(s.w,s.h)*scale/2+4);
+    ctx.save();
+    if(active){
+      ctx.beginPath();ctx.arc(x*scale,y*scale,r+5,0,2*Math.PI);
+      ctx.strokeStyle="white";ctx.lineWidth=5;ctx.stroke();
+      ctx.strokeStyle="#d73919";ctx.lineWidth=2.5;ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(x*scale,y*scale,r,0,2*Math.PI);
+    if(!s.action)ctx.setLineDash([5,3]);
+    ctx.strokeStyle="white";ctx.lineWidth=4;ctx.stroke();
+    ctx.strokeStyle=s.action==="fix"?"#198457":s.action?"#68757b":"#dc6825";
+    ctx.lineWidth=2;ctx.stroke();
+    ctx.restore();
+  }
+  for(const s of doc.spots) if(s!==current())ring(s,false);
+  if(current())ring(current(),true);
+}
+function preview(s) {
+  const w=s.w+12,h=s.h+12,l=s.x-6,top=s.y-6;
+  const tile=document.createElement("canvas");tile.width=w;tile.height=h;
+  const g=tile.getContext("2d"),img=g.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(x+l<0||x+l>=doc.w||y+top<0||y+top>=doc.h)continue;
+    const p=((y+top)*doc.w+x+l)*4;
+    img.data.set(doc.rgba.subarray(p,p+4),4*(y*w+x));
+  }
+  brighten(img.data);
+  for(const id of ["before","after"]){
+    if(id==="after")for(const p of s.pixels){
+      const i=((Math.floor(p/doc.w)-top)*w+p%doc.w-l)*4;
+      img.data.set(s.fill,i);
+      if(boost&&!original&&img.data[i+3])img.data[i+3]=255;
+    }
+    g.putImageData(img,0,0);
+    const c=$(id),a=c.getContext("2d"),z=Math.min(c.width/w,c.height/h);
+    a.clearRect(0,0,c.width,c.height);a.imageSmoothingEnabled=false;
+    a.drawImage(tile,(c.width-w*z)/2,(c.height-h*z)/2,w*z,h*z);
+  }
+}
+function center() {
+  const s=current(); if(!s)return;
+  [cx,cy]=pos(s);
+  fitted=false;scale=Math.min(48,stage.clientWidth/(s.w+16),stage.clientHeight/(s.h+16));
+  paint();
+}
+function select(i) {
+  doc.index=i;original=false;
+  const [x,y]=pos(current());
+  if(!fitted&&(Math.abs(x-cx)*scale>stage.clientWidth/2-24||Math.abs(y-cy)*scale>stage.clientHeight/2-24)) [cx,cy]=[x,y];
+  render();
+}
+function reveal(el) {
+  const p=el.parentElement;
+  if(el.offsetTop-p.offsetTop<p.scrollTop||el.offsetTop-p.offsetTop+el.offsetHeight>p.scrollTop+p.clientHeight)
+    p.scrollTop=el.offsetTop-p.offsetTop-6;
+  if(el.offsetLeft-p.offsetLeft<p.scrollLeft||el.offsetLeft-p.offsetLeft+el.offsetWidth>p.scrollLeft+p.clientWidth)
+    p.scrollLeft=el.offsetLeft-p.offsetLeft-4;
+}
+function render(reload=true){
+  const s=current(),n=doc?.spots.length||0;
+  $("sample").hidden=!doc?.sample;$("tray").hidden=!doc;$("empty").hidden=!!doc;
+  $("review").hidden=!s;$("quiet").hidden=!!s;
+  $("quiet").textContent=doc?t("這個面積範圍內沒有獨立色點或透明孔洞。","No isolated spots or transparent holes in this area range."):t("加入 PNG 即可開始。","Add a PNG to begin.");
+  $("name").textContent=doc?.name||"";$("size").textContent=doc?doc.w+" × "+doc.h:"";
+  $("count").textContent=s?s.id+" / "+n:"0";
+  $("changes").textContent=doc?t("已修改 "+changed(doc)+" · 待確認 "+pending(doc),changed(doc)+" fixed · "+pending(doc)+" pending"):"";
+  $("undo").disabled=$("reset").disabled=!doc?.history.length;
+  for(const id of ["save","report","bundle","mask","orig","fit","plus","minus","zoom"])$(id).disabled=!doc;
+  if(!doc)$("zoom").textContent="100%";
+  $("prev").disabled=$("next").disabled=n<2;$("locate").disabled=!s;
+  $("mask").disabled=!doc||original;
+  $("mask").setAttribute("aria-pressed",boost&&!original);$("orig").setAttribute("aria-pressed",original);
+  if(doc)$("limit").value=doc.limit;
+  $("queue").replaceChildren();
+  for(const d of docs){
+    const b=document.createElement("button");b.textContent=b.title=d.name;
+    const badge=document.createElement("small");badge.textContent=pending(d);b.append(badge);
+    if(d===doc)b.setAttribute("aria-current","true");
+    b.onclick=()=>activate(d);$("queue").append(b);
+  }
+  $("markers").replaceChildren();
+  if(s){
+    $("kind").textContent=kind(s);
+    $("decision").textContent=status(s);
+    $("decision").className=s.action||"";
+    for(const action of ["keep","fix"])$(action).setAttribute("aria-pressed",s.action===action);
+    $("area").textContent=s.area+" px²";
+    $("info").textContent="x "+s.x+"   y "+s.y+"  ·  "+t("最高 α ","Peak α ")+s.peak+"/255";
+    $("suggest").textContent=s.kind==="dust"?t("清除預覽","Erase preview"):t("填補預覽","Fill preview");
+    $("fix").textContent=s.kind==="dust"?t("清除此處","Erase"):t("填補此處","Fill");
+    preview(s);
+    for(const m of doc.spots){
+      const b=document.createElement("button");
+      b.textContent=m.id+(m.action?" "+status(m):"");b.className=m.action||"";
+      b.title=kind(m)+" · "+status(m);
+      b.setAttribute("aria-label",m.id+" · "+b.title);
+      if(m===s)b.setAttribute("aria-current","true");
+      b.onclick=()=>select(m.id-1);$("markers").append(b);
+    }
+  }
+  document.querySelectorAll("[aria-current]").forEach(reveal);
+  if(reload)refreshSource();
+  paint();
+}
+function activate(d){
+  doc=d;fitted=true;original=false;drag=null;render();
+}
+function demo(){
+  const d=scan(sampleDoc(),"sample-cat.png",true,64);
+  docs.push(d);activate(d);
+}
+function decide(action){
+  const s=current();
+  if(s.action!==action){
+    doc.history.push({s,prior:s.action});s.action=action;
+  }
+  const next=doc.spots.slice(doc.index+1).find(m=>!m.action)||doc.spots.find(m=>!m.action);
+  select(next?next.id-1:doc.index);
+}
+// The same button is reused for the next spot. One physical gesture = one decision.
+for (const action of ["fix","keep"]){
+  click(action,event=>{if(event.detail<=1 && current())decide(action)});
+  $(action).onkeydown=event=>{
+    if(event.repeat && (event.key==="Enter" || event.key===" "))event.preventDefault();
+  };
+}
+click("undo",()=>{
+  const {s,prior}=doc.history.pop();s.action=prior;select(s.id-1);
+});
+function confirmReset(d){
+  return !d.history.length||confirm(t("這會清除這張圖的所有確認紀錄，繼續嗎？","Clear all decisions for this file?"));
+}
+click("reset",()=>{
+  if(!confirmReset(doc))return;
+  for(const s of doc.spots)delete s.action;
+  doc.history=[];activate(doc);
+});
+$("limit").onchange=()=>{
+  if(!doc)return;
+  const limit=+$("limit").value;
+  $("limit").value=doc.limit;
+  if(!confirmReset(doc))return;
+  try{
+    const spots=findSpots(doc.w,doc.h,doc.rgba,limit);
+    Object.assign(doc,{limit,spots,index:0,history:[]});message();activate(doc);
+  }catch(e){message(errorText(e))}
+};
+click("clear",()=>{
+  if(docs.some(d=>d.history.length)&&!confirm(t("清空所有圖片與確認紀錄？","Clear all images and decisions?")))return;
+  docs.length=0;activate(null);message();
+});
+click("demo",demo);
+click("lang",()=>{english=!english;translate();render(false)});
+click("help",()=>$("guide").showModal());
+click("prev",()=>select((doc.index+doc.spots.length-1)%doc.spots.length));
+click("next",()=>select((doc.index+1)%doc.spots.length));
+click("fit",()=>{fitted=true;paint()});
+click("locate",()=>{if(original){original=false;render()}center()});
+click("mask",()=>{boost=!boost;render()});
+click("orig",()=>{original=!original;render()});
+function bg(name){
+  background=name;
+  for(const el of document.querySelectorAll("[data-bg]"))el.setAttribute("aria-pressed",el.dataset.bg===name);
+  for(const id of ["board","before","after"])$(id).className=background;
+}
+for(const el of document.querySelectorAll("[data-bg]"))el.onclick=()=>bg(el.dataset.bg);
+function zoom(z,x=0,y=0){
+  if(!doc)return;
+  fitted=false;z=Math.max(.01,Math.min(z,128));
+  cx+=x*(1/scale-1/z);cy+=y*(1/scale-1/z);scale=z;paint();
+}
+click("zoom",()=>zoom(1));click("plus",()=>zoom(scale*1.4));click("minus",()=>zoom(scale/1.4));
+stage.onwheel=e=>{
+  if(!doc)return;
+  e.preventDefault();zoom(scale*(e.deltaY>0?.8:1.25),e.offsetX-stage.clientWidth/2,e.offsetY-stage.clientHeight/2);
+};
+stage.onpointerdown=e=>{
+  if(!doc||drag)return;
+  stage.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx,cy};
+};
+stage.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<4)return;
+  drag.moved=true;fitted=false;cx=drag.cx-dx/scale;cy=drag.cy-dy/scale;paint();
+};
+stage.onlostpointercapture=()=>drag=null;
+stage.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const moved=drag.moved;drag=null;if(moved||original)return;
+  let best=Infinity,hit;
+  for(const s of doc.spots){
+    const [x,y]=pos(s),dist=Math.hypot((x-cx)*scale+stage.clientWidth/2-e.offsetX,(y-cy)*scale+stage.clientHeight/2-e.offsetY);
+    if(dist<=Math.max(18,Math.hypot(s.w,s.h)*scale/2+8)&&dist<best){hit=s;best=dist}
+  }
+  if(hit)select(hit.id-1);
+};
+new ResizeObserver(paint).observe(stage);
+function errorText(e){
+  const m=e.message;
+  if(!english&&m.includes("1000"))return "獨立色點與透明孔洞超過 1000 處，請降低面積上限或分區檢查。";
+  if(!english||!/[\u4e00-\u9fff]/.test(m))return m;
+  if(m.includes("1000"))return "Over 1,000 spots. Lower the area limit and retry.";
+  if(m.includes("8192"))return "Max 8192 px per side and 16,777,216 pixels.";
+  if(m.includes("動畫"))return "Animated PNG is unsupported.";
+  if(m.includes("交錯"))return "Export a non-interlaced PNG first.";
+  if(m.includes("ICC"))return "Convert grayscale ICC to sRGB first.";
+  if(m.includes("色彩"))return "Convert to 8-bit RGBA first.";
+  if(m.includes("ZIP"))return "ZIP too large. Split the batch.";
+  return "Invalid or unsupported PNG. Try exporting as 8-bit RGBA.";
+}
+async function run(fn){
+  if(busy)return;
+  busy=true;message();$("curtain").textContent=t("處理中…","Working…");$("curtain").hidden=false;
+  document.querySelector("main").inert=true;
+  try{await fn()}catch(e){message(errorText(e))}
+  finally{busy=false;$("curtain").hidden=true;document.querySelector("main").inert=false}
+}
+async function add(files){
+  if(!files.length)return;
+  const errors=[];
+  let first;
+  let total=docs.reduce((n,d)=>d.sample?n:n+d.w*d.h,0);
+  for(const f of files){
+    if(docs.length>=32){errors.push(t("已達 32 張上限，剩餘檔案未加入。","32-file limit reached. Remaining files were skipped."));break}
+    try{
+      if(f.size>128*1024*1024)throw Error(t("檔案超過 128 MiB。","File exceeds 128 MiB."));
+      const data=await PngKit.read(new Uint8Array(await f.arrayBuffer()));
+      if(total+data.w*data.h>32000000)throw Error(t("這批圖片超過 3200 萬像素。","Batch exceeds 32 million pixels."));
+      const d=scan(data,f.name);
+      if(!first&&doc?.sample)docs.length=0;
+      total+=data.w*data.h;docs.push(d);first??=d;
+    }catch(e){errors.push(f.name+" — "+errorText(e))}
+  }
+  if(first)activate(first);
+  message(errors.join("\n"));
+}
+click("open",()=>$("files").click());
+$("files").onchange=e=>{
+  const list=Array.from(e.target.files);e.target.value="";run(()=>add(list));
+};
+window.ondragover=e=>{
+  e.preventDefault();if(busy)return;
+  $("curtain").textContent=t("放開即可加入 PNG","Drop to add PNGs");$("curtain").hidden=false;
+};
+window.ondragleave=e=>{if(!busy&&!e.relatedTarget)$("curtain").hidden=true};
+window.ondrop=e=>{
+  e.preventDefault();if(!busy){$("curtain").hidden=true;const list=Array.from(e.dataTransfer.files);run(()=>add(list))}
+};
+function download(name,data,type="image/png"){
+  const a=document.createElement("a");a.download=name;
+  a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+function outputName(d){
+  const base=d.name.replace(/\.png$/i,"").replace(/[\\/:*?"<>|\x00-\x1F]/g,"_");
+  return Array.from(base).slice(0,52).join("")+"-checked.png";
+}
+function csv(){
+  const rows=["file_id,file,width,height,limit,spot,kind,x,y,w,h,area,peak_alpha,decision"];
+  function quote(value){
+    let text=String(value).replace(/[\r\n\t]/g," ");
+    if(/^\s*[=+@-]/.test(text))text="'"+text;
+    return '"'+text.replaceAll('"','""')+'"';
+  }
+  docs.forEach((d,i)=>{
+    for(const s of d.spots.length?d.spots:[null]){
+      const fields=s?[s.id,s.kind,s.x,s.y,s.w,s.h,s.area,s.peak,s.action||"pending"]:["","","","","","","","","none"];
+      rows.push([i+1,d.name,d.w,d.h,d.limit,...fields].map(quote).join(","));
+    }
+  });
+  return new TextEncoder().encode("\uFEFF"+rows.join("\r\n")+"\r\n");
+}
+click("report",()=>download("PNG-review.csv",csv(),"text/csv;charset=utf-8"));
+click("try",()=>run(async()=>download(doc.name,await PngKit.write(doc,doc.rgba))));
+click("save",()=>run(async()=>download(outputName(doc),await PngKit.write(doc,pixels(doc)))));
+click("bundle",()=>run(async()=>{
+  const files=[];
+  for(const [i,d] of docs.entries()){
+    files.push({name:String(i+1).padStart(2,"0")+"-"+outputName(d),bytes:await PngKit.write(d,pixels(d))});
+  }
+  files.push({name:"PNG-review.csv",bytes:csv()});
+  download("PNG-checked.zip",PngKit.zip(files),"application/zip");
+}));
+translate();bg("grid");demo();
+})();
+</script></body></html>
