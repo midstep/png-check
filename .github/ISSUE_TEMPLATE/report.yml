@@ -1,0 +1,31 @@
+name: 回報問題 · Report a problem
+description: 哪一步和預期不同？ · What happened when you tried it?
+body:
+  - type: markdown
+    attributes:
+      value: |
+        這裡的內容會公開。用內建貓咪或離線包裡的小鳥重現即可，請勿貼原稿、檔名、檢查紀錄或個資。
+
+        This report is public. Try the sample cat or bird. Omit private artwork, filenames, reports and personal information.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 使用方式 · Edition
+      options:
+        - 網頁版 · Web
+        - 離線版 · Offline
+        - 其他或不確定 · Other or unsure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 瀏覽器與版本 · Browser and version
+      placeholder: Chrome 158, Windows
+  - type: textarea
+    id: result
+    attributes:
+      label: 操作與結果 · Steps and result
+      description: 你做了什麼？原本預期看到什麼，實際看到什麼？ · What did you do, expect and see?
+    validations:
+      required: true
